@@ -1,0 +1,657 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded below.
+% Figure 1 uses the images in figures/. Figure 2 is drawn from three tables in data/.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+            headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+    pdfauthor={Zachary J. Lewis},
+    pdftitle={A Star of Magnitude 12 at the Position of Nova V1405 Centauri in 1908},
+    pdfsubject={Archival photographic plates and recurrent novae},
+    pdfkeywords={nova, recurrent nova, V1405 Cen, ASASSN-17gk, DASCH, photographic plates}]{hyperref}
+\urlstyle{same}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2.0em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\raggedbottom
+
+\theoremstyle{definition}
+\newtheorem{result}{Result}[section]
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\atel}[1]{\href{https://www.astronomerstelegram.org/?read=#1}{ATel~#1}}
+\newcommand{\plate}[3]{\begin{tikzpicture}[baseline=(p.south)]
+  \node[inner sep=0] (p) {\includegraphics[width=.21\textwidth]{figures/#1.png}};
+  \begin{scope}[ink, line width=.7pt]
+    \draw (p.center) ++(.17,0) -- ++(.33,0);  \draw (p.center) ++(-.17,0) -- ++(-.33,0);
+    \draw (p.center) ++(0,.17) -- ++(0,.33);  \draw (p.center) ++(0,-.17) -- ++(0,-.33);
+  \end{scope}
+  \draw[black!45, line width=.3pt] (p.south west) rectangle (p.north east);
+  \node[below, font=\footnotesize, align=center, inner sep=3pt] at (p.south) {\strut#2\\\strut#3};
+\end{tikzpicture}}
+\setlength{\belowcaptionskip}{4pt}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.7}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.8}
+
+\makeatletter
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil\textsc{A star at the position of V1405 Centauri in 1908}\hfil\llap{\thepage}}%
+ \def\@evenhead{\normalfont\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\LARGE\bfseries A Star of Magnitude 12 at the Position\\[3pt]
+  of Nova V1405 Centauri in 1908\par}
+  \vspace{1em}
+  {\large Zachary J. Lewis\par}
+  \vspace{.3em}
+  {\small Independent researcher\quad \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+  \vspace{.65em}
+  {\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+V1405 Centauri is a nova that was discovered in May 2017. Photographic plates from Harvard's
+station in Arequipa, Peru, show a star at its position in 1908. Kazuma Hakushi reported this
+star on 15~December 2026 as a candidate, from six plates. We found it in our own search before
+we knew of that report. We measure it on 20 plates from 12 nights and three telescopes, with the
+public scans and measurements of the DASCH project. It is first clearly recorded on 9~April 1908
+at blue magnitude 11.9 and fades to 14.3 by 8~June. On the seven plates best suited for the
+measurement it lies 0.21~arcsec from the star that erupted in 2017, with an error of 0.15~arcsec
+in each coordinate. Two plates that were not used in the search show it with the expected
+brightness, and none of 272 control plates shows such an image. Danielius Stasiulis has reported
+a further brightening in 1939, and images listed in the archive support it. The simplest
+interpretation is that the nova has erupted before. Four points call for care. No spectrum from
+1908 is known, a published estimate of the mass of the white dwarf is too low for eruptions
+within a century, a recent search of the same plates reported no earlier eruption, and the star
+of 1908, counted from 9~April, faded in half the time of the nova of 2017. A verifier recomputes
+the numbers from the supplied data.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A nova is an eruption on a white dwarf that takes gas from a close companion star. The
+same system can erupt again, but for most novae the theory asks for a thousand years or
+more between two eruptions~\cite{schaefer2025}. Systems that erupt again within about a
+century are called recurrent novae. Eleven of them are confirmed in our
+Galaxy~\cite{frostig}, and several of their older eruptions were found long afterwards on
+archival photographic plates~\cite{schaefer2010}.
+
+V1405 Centauri, first named ASASSN-17gk, was discovered on 17~May 2017 at visual magnitude
+10.9~\cite{stanek} and confirmed as a nova by its spectrum (Luckas, \atel{10399}, as cited
+in~\cite{saito}). The survey that found it had recorded it from 25~April 2017 on. This paper
+looks at the same position on the photographic plates of the Harvard College Observatory. The
+project Digital Access to a Sky Century @ Harvard (DASCH) has scanned and measured these
+plates~\cite{dasch,grindlay}.
+
+Kazuma Hakushi reported the star of 1908 on 15~December 2026, as a candidate, from six
+plates~\cite{hakushi}. We found it in our own search before we knew of that report, and we claim no
+discovery and no priority. This paper measures the star on 20 plates, tests it on plates that the
+search did not use, and compares it with control plates and with the nova of 2017.
+
+\begin{result}\label{res:main}
+Plates taken at Arequipa, Peru, show a star at the position of V1405 Centauri from 9~April to
+8~June 1908. It has blue magnitude 11.9 on the first of these dates and 14.3 on the last. Its
+position agrees with that of the star that erupted in 2017 to 0.21~arcsec, with an error of
+0.15~arcsec in each coordinate.
+\end{result}
+
+This is what the plates show. That the star was an earlier eruption of the same nova is an
+interpretation. Section~\ref{sec:discussion} gives the arguments for and against it.
+
+\subsection{Earlier work}\label{sec:earlier}
+
+Hakushi~\cite{hakushi} measured the star of 1908 on six plates from 10~April to 13~May. Its median
+distance from the Gaia star of the nova is 0.63~arcsec there. The report leaves open what the star
+was and claims no priority. On 24~December 2026 Stasiulis~\cite{stasiulis}, who cites it, reported
+the star on 24 plates of 1908 from 21~February to 8~July, among them all of our 20 but am05442 of
+8~May, and again on 11 plates from 9~November 1939 to 23~January 1940 (Section~\ref{sec:other}).
+
+Schaefer~\cite{schaefer2025} reports a search of all Harvard plates in DASCH for missed
+eruptions of the 402 known Galactic novae, V1405 Cen among them. It found none between 1890
+and 1989. For this star our result contradicts that report. The paper does not say how the
+search was made. Section~\ref{sec:archive} describes how the archive files the images of
+1908, which makes them easy to miss.
+
+Eruptions found long afterwards on plates are known for other novae. Schaefer has found
+14 for the known recurrent novae, most on one to four plates~\cite{schaefer2025}. In December 2026
+Wicoff reported an outburst of 1929 at the position of the nova DE~Circini~\cite{wicoff}, and
+a public program searches DASCH for earlier eruptions of known novae~\cite{arifuddin}. The
+telegrams on the nova of 2017 state that the survey recorded no outburst at the position
+after its start there in February 2016~\cite{stanek}, and they identify a faint star at the
+position in infrared images of 2010~\cite{saito}.
+
+\section{The plates}\label{sec:plates}
+
+\subsection{How the star was found}\label{sec:search}
+
+For every scanned plate, DASCH Data Release~7 gives the images found on it, each with a
+position and a magnitude on the blue scale of the APASS catalogue. It also gives the faintest
+magnitude that the plate reaches near a chosen star, here called the limit of the plate.
+
+We asked for 662 novae of the International Variable Star Index~\cite{vsx} whether the plates
+show a bright star at the position in other years than that of the known eruption. An event
+needed images brighter than magnitude~14 within 10~arcsec of the position, on at least two
+plates from two nights within 60~days, and at least five deeper plates from the 1,000~days
+before that are almost all empty. The rule was set on the ten recurrent novae known in 2010,
+which were left out of the search. It was written down before any data of the 662 novae were
+requested.
+
+Thirty novae showed an event. Known eruptions and variations explain 16 and neighbouring
+stars six. For four, deeper plates of the same or adjacent nights show nothing. The
+other four went to the test of Section~\ref{sec:test}. V1405 Cen passed it, one nova failed,
+and two were undecided for lack of deep plates. At 142 positions without a nova the search
+gave one event.
+
+\subsection{The star of 1908}\label{sec:star}
+
+The light curves used in the search, those of six catalogue stars near the position, have 59
+plates from 9~April to 8~June 1908. Twenty of them show the star (Table~\ref{tab:plates} and
+Figure~\ref{fig:plates}). They come from 12 nights, since plate b39042 belongs to the night of
+30~May, and from three telescopes. Of the other 39 plates, 35 are too shallow to show the star.
+Four reach 0 to 0.5~magnitudes deeper than the star was at that time. The limits are uncertain
+by about as much. On 21~May the star itself is listed 0.5~magnitudes below the limit of its
+plate. On two of the four, b38855 of 8~May and am05482 of 21~May, the archive has an image of
+magnitude 12.6 and 13.4 at 10.1 and 11.1~arcsec, just outside the circle of 10~arcsec. On ten of
+the 20 plates the star is at least 0.5~magnitudes brighter than the limit.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{The 20 plates that show the star. Times are the middle of the exposures in Universal
+Time. Limit, magnitude and offset from the catalogue position of V1405 Cen (arcsec, east and
+north) are those of the archive. The offsets scatter by several arcsec, see
+Section~\ref{sec:position}. On the three marked plates the image was not in the light curves of
+the search.}
+\label{tab:plates}
+\begin{tabular}{@{}llllrrrr@{}}
+\toprule
+Date, 1908 & Time & Plate & Telescope & Limit & Magnitude & East & North \\
+\midrule
+9 April & 04:26 & am05375 & 1-inch Cooke & 13.31 & 11.94 & 1.7 & $-0.6$ \\
+10 April & 06:04 & a08612 & 24-inch Bruce & 13.60 & 12.08 & 0.3 & 0.1 \\
+11 April & 06:31 & am05388 & 1-inch Cooke & 12.95 & 12.62 & 5.1 & 5.8 \\
+24 April & 06:21 & am05402* & 1-inch Cooke & 13.80 & 12.56 & 0.3 & 1.8 \\
+27 April & 03:38 & b38770 & 8-inch Bache & 13.58 & 12.78 & 1.5 & 0.7 \\
+27 April & 05:52 & b38780 & 8-inch Bache & 13.35 & 12.99 & 0.7 & 0.6 \\
+7 May & 02:41 & b38836 & 8-inch Bache & 15.62 & 12.31 & 2.6 & 0.5 \\
+7 May & 03:30 & b38837* & 8-inch Bache & 14.68 & 12.40 & 2.1 & $-0.4$ \\
+8 May & 06:06 & am05442 & 1-inch Cooke & 12.55 & 12.36 & $-4.4$ & $-5.6$ \\
+10 May & 01:46 & b38902 & 8-inch Bache & 14.41 & 12.78 & 1.8 & 0.6 \\
+10 May & 03:22 & b38905 & 8-inch Bache & 13.72 & 12.87 & 2.0 & 0.9 \\
+13 May & 03:12 & b38922 & 8-inch Bache & 14.66 & 13.22 & 2.4 & $-0.8$ \\
+21 May & 04:24 & b38960 & 8-inch Bache & 13.12 & 13.60 & 5.0 & 1.7 \\
+29 May & 23:49 & b39042 & 8-inch Bache & 13.65 & 13.64 & 4.4 & 0.9 \\
+30 May & 00:46 & b39043* & 8-inch Bache & 13.93 & 13.70 & 7.0 & $-1.1$ \\
+30 May & 01:26 & b39044 & 8-inch Bache & 13.81 & 13.80 & 0.5 & $-0.5$ \\
+30 May & 02:35 & b39045 & 8-inch Bache & 14.19 & 14.01 & 4.9 & $-0.6$ \\
+30 May & 03:34 & b39046 & 8-inch Bache & 14.10 & 13.66 & 5.8 & 0.2 \\
+30 May & 04:31 & b39047 & 8-inch Bache & 13.87 & 13.86 & 3.9 & 2.2 \\
+8 June & 05:03 & b39124 & 8-inch Bache & 14.91 & 14.33 & 1.3 & 3.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\plate{a08225}{17 March 1907}{limit 14.8}\hfill
+\plate{b37358}{9 May 1907}{limit 15.2}\hfill
+\plate{am05375}{9 April 1908}{magnitude 11.9}\hfill
+\plate{a08612}{10 April 1908}{magnitude 12.1}
+
+\vspace{2pt}
+\plate{b38836}{7 May 1908}{magnitude 12.3}\hfill
+\plate{b38902}{10 May 1908}{magnitude 12.8}\hfill
+\plate{b39124}{8 June 1908}{magnitude 14.3}\hfill
+\plate{b39315}{8 July 1908}{limit 15.4}
+\caption{The position on eight plates (a08225, b37358, am05375, a08612, b38836, b38902, b39124,
+b39315). Each picture is 150~arcsec wide, with north up and east to the left. The marks point to
+the catalogue position. Plates: Harvard College Observatory, scans by DASCH.}
+\label{fig:plates}
+\end{figure}
+
+\subsection{Before and after}\label{sec:before}
+
+On the 35 measured plates from 17~March 1907 to 7~April 1908 the archive lists one image at the
+position, on am05313 of 28~February 1908. It has magnitude 11.9, near the limit of the plate,
+and is filed under a star 28~arcsec away. Plate b38440 of the same night, which the archive has
+not measured, is as deep and does not show it. On am05310 of 21~February Stasiulis finds a weak
+image, 4.7~times the noise, about 12~arcsec from the nova. We count neither. Three plates of
+March, May and July 1907 reach magnitude 14.8, 15.2 and 15.1. The deepest plate of the two weeks
+before 9~April 1908, that of 2~April, reaches only magnitude 12.8. So the plates do not tell
+when the star began to brighten.
+
+Plate b39231 of 23~June 1908 has an image of magnitude 14.6 at 4.6~arcsec from the position,
+drawn out toward a neighbouring star (Section~\ref{sec:position}). We do not count it. Of the
+seven plates with a limit of 14.5 or fainter in the next 30~days one shows the neighbour, and
+the other six have no image within 10~arcsec. A second measurement of the scans found weak light
+at the position on 3 and 8~July, as did Stasiulis, at magnitude 15.4 and 15.7. The star was
+probably still fading.
+
+\subsection{Other years}\label{sec:other}
+
+The light curves of the search cover 3,672 plates from 1889 to 1989. Apart from the plates named
+so far, 19 of them have an image within 10~arcsec. Fourteen agree with the neighbouring star in
+place and brightness, and four are single images. Those of 1~June 1897 and 9~April 1948, both of
+magnitude 14.9, are near the limit of the plate, and two deeper plates of June 1897 show
+nothing. That of 15~April 1947, magnitude 13.6, is probably the neighbour measured too bright.
+That of 2~April 1948, magnitude 12.3, is missing on three deeper plates of that day.
+
+The last image, of 23~January 1940 on plate rb09359, does not stand alone. It has magnitude
+12.7. Stasiulis~\cite{stasiulis} reports the star on 11 plates from 9~November 1939 to
+23~January 1940, at magnitude 11.9 to 13.4. The archive itself has images of magnitude 12.1,
+12.3 and 12.1 within 7~arcsec of the position on 19~November, 16~December and 21~December 1939.
+They are filed under stars 26 and 28~arcsec away, so the search missed them. We measured the
+scans too. On am20271 of 19~November, am20318 of 21~December, am20342 of 9~January and rb09359
+the light at the position is 9.7, 6.3, 6.3 and 11.1~times the noise. Of 500 empty places on each
+scan 1, 7, 8 and none are as strong. The other seven plates give 1.5 to 4.3~times the noise. On
+plates of 15 and 22~September 1939 and of 12~February 1940, with a limit of 13.9, we find no
+star. This points to a further brightening.
+
+The light curves of the 26 other catalogue stars within 40~arcsec add 14 images at the position.
+Three are in Table~\ref{tab:plates}, four are those of February 1908 and 1939 just named, and
+four agree with the neighbour. Three, of 1931, 1942 and 1971, are near the limits of their
+plates, and deeper plates taken within ten days show nothing.
+
+\section{Position}\label{sec:position}
+
+The positions given by the archive cannot tell which star this is. A star of Gaia magnitude
+13.13, of blue magnitude about 15 on the plates, stands 11.4~arcsec from the nova (10.3 east and
+4.9 south). On the small telescopes its image merges with that of the fading star, and the
+archive takes the centre of the merged image. While the star is brighter than magnitude 13.0,
+the positions of the archive lie 0.6~arcsec east of the nova on average, and afterwards
+3.2~arcsec. This counts from the nova's place in 1908, 0.7~arcsec east of the position used in
+Table~\ref{tab:plates}.
+
+We therefore measured the star on the scans. We used all seven plates of the two larger telescopes
+on which it has magnitude 13.0 or brighter. On each plate we measured the star and 13 to
+19 isolated Gaia stars of magnitude 10 to 14.8 within 400~arcsec in each coordinate. The centre of light was taken
+in a narrow Gaussian window that keeps out the neighbour. The Gaia stars were moved back to the date of the plate with
+their proper motions, and a linear transformation was fitted. Table~\ref{tab:position} gives the
+offset of the star of 1908 from the counterpart of the nova, Gaia DR4 5865168929682606976, which was moved back
+in the same way.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\caption{Offset of the star of 1908 from the counterpart of the nova on seven plates, in arcsec.
+The scatter is that of the reference stars after the fit, for one star and one coordinate.}
+\label{tab:position}
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+Plate & Date & Telescope & East & North & Scatter & Reference stars \\
+\midrule
+a08612 & 10 April 1908 & 24-inch & $-0.09$ & $0.17$  & 0.19 & 15 \\
+b38770 & 27 April 1908 & 8-inch  & $1.00$  & $-0.90$ & 1.06 & 13 \\
+b38780 & 27 April 1908 & 8-inch  & $-0.06$ & $0.56$  & 1.01 & 13 \\
+b38836 & 7 May 1908    & 8-inch  & $0.60$  & $-0.10$ & 0.34 & 19 \\
+b38837 & 7 May 1908    & 8-inch  & $0.49$  & $-0.26$ & 0.39 & 19 \\
+b38902 & 10 May 1908   & 8-inch  & $2.47$  & $-1.77$ & 1.08 & 14 \\
+b38905 & 10 May 1908   & 8-inch  & $0.69$  & $-0.18$ & 0.94 & 16 \\
+\midrule
+\multicolumn{3}{@{}l}{Weighted mean} & $0.21$ & $0.00$ & & \\
+\multicolumn{3}{@{}l}{Error of the mean} & 0.15 & 0.15 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Five other Gaia stars lie within 4~arcsec of the nova, all fainter than magnitude 19.0. The one
+closest to the measured place is 2.3~arcsec away from it. The nearest star brighter than
+magnitude 18 has magnitude 16.7 and lies 5.8~arcsec from the nova. The measured position
+excludes all of them. A second measurement with other software and partly other plates gave 0.02
+east and 0.01 north, with an error of 0.18. Hakushi left out b38836 and b38837 because of a flag
+for suspected defects. In its measurements based on the ATLAS catalogue the archive sets it for
+both, and for about one image in six near the nova. In those based on APASS, which we use,
+neither has it. On the scans both images are as wide as those of the stars around them. Without
+them the mean offset is 0.04 east and 0.08 north, with an error of 0.18.
+
+Gaia DR4~\cite{gaia} also contains the light curve of this counterpart. Its magnitude was 18.92 on 22~March 2017 and
+10.27 on 13~May 2017, so it is the star that erupted.
+
+\section{A test on unused plates}\label{sec:test}
+
+The search used the light curves of the archive. DASCH has further plates of the same weeks that add no image to these
+light curves. Before their measurements were requested we fixed a rule for them. A plate counts if its limit is at least
+0.7~magnitudes fainter than the brightness expected from the light curve, if it shows at least five stars within 10~arcmin,
+and if it was taken without a colour filter. It passes if it has an image within 10~arcsec of the position and within
+1.0~magnitude of the expected value.
+
+There are 76 such plates from 9~April to 10~July 1908, and three are deep enough to count
+(Table~\ref{tab:test}). All three pass. The third is the plate of 23~June. The neighbour alone could pass there, and the end
+of the period was set by an image of 3~July that is the neighbour. We therefore leave this plate out and rely on the first two.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\caption{The three unused plates that are deep enough to test the star. The last one is not
+counted as evidence. Limits are medians for the five nearest stars, in Table~\ref{tab:plates}
+the lowest.}
+\label{tab:test}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Plate & Date & Limit & Expected & Found & Offset, arcsec \\
+\midrule
+am05402 & 24 April 1908 & 13.80 & 12.83 & 12.56 & 1.8 \\
+b38837  & 7 May 1908    & 14.72 & 12.31 & 12.40 & 2.1 \\
+b39231  & 23 June 1908  & 15.50 & 14.60 & 14.61 & 4.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+How often does such an image appear by accident? The rule asked for 100 control plates of this
+position from before 1908, but only 72 are deep enough. We added 200 plates drawn at random from
+all other years, by a rule fixed before their measurements were requested. None of the 272
+plates has an image within 10~arcsec with a magnitude between 11.3 and 13.8, that is within
+1.0~magnitude of one of the two expected values. The 200 plates were drawn from 1,386. In the
+light curves two of these hold such an image, those of 23~January 1940 and 15~April 1947
+described above. The first probably belongs to the brightening of 1939. Neither was drawn.
+
+A third test, on 12 unmeasured plates, could not be made because none is deep enough.
+
+\section{Comparison with the eruption of 2017}\label{sec:compare}
+
+Figure~\ref{fig:light} compares the star of 1908 with the nova of 2017. The blue magnitudes of
+2017 come from the AAVSO International Database~\cite{aavso}, 378 measurements from 60 nights.
+The first was made 5.4~days after Gaia found the star at magnitude 10.27, so the maximum in blue
+light was not observed. The maximum of 1908 was probably missed as well. The brightest values
+are 11.94 in 1908 and 11.78 in 2017. Today the quiet star has magnitude 19.09 in the blue band
+of Gaia, about 7~magnitudes fainter than the star of 1908 at its first record.
+
+\begin{figure}[htbp]
+\centering
+\pgfplotsset{light/.style={width=\textwidth, height=5.2cm, y dir=reverse, xmin=-48, xmax=142, ymin=11.4, ymax=16.1,
+  axis lines=left, axis line style={-, black!60}, tick align=outside, tick style={black!60},
+  ytick={12,13,14,15,16}, xtick={-40,-20,0,20,40,60,80,100,120,140},
+  label style={font=\footnotesize}, tick label style={font=\footnotesize}, ylabel={Blue magnitude}}}
+\begin{tikzpicture}
+\begin{axis}[light]
+\addplot[black!45, line width=.8pt, mark=*, mark size=1pt] table[x=day, y=median, col sep=comma] {data/aavso_2017_blue.csv};
+\addplot[only marks, mark=triangle*, mark options={rotate=180, fill=white, draw=black!55}, mark size=2pt]
+  table[x=day, y=limiting_magnitude, col sep=comma] {data/limits_1908.csv};
+\addplot[only marks, mark=*, mark size=2pt, ink] table[x=day, y=magnitude, col sep=comma] {data/star_1908.csv};
+\node[font=\footnotesize, text=ink, anchor=east] at (axis cs:-2,11.95) {1908};
+\node[font=\footnotesize, text=black!65, anchor=west] at (axis cs:125,14.35) {2017};
+\end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+\begin{axis}[light, xlabel={Days since 13 May 2017 or 9 April 1908. In the lower panel 40 days are added for 1908.}]
+\addplot[black!45, line width=.8pt, mark=*, mark size=1pt] table[x=day, y=median, col sep=comma] {data/aavso_2017_blue.csv};
+\addplot[only marks, mark=triangle*, mark options={rotate=180, fill=white, draw=black!55}, mark size=2pt]
+  table[x expr=\thisrow{day}+40, y=limiting_magnitude, col sep=comma] {data/limits_1908.csv};
+\addplot[only marks, mark=*, mark size=2pt, ink] table[x expr=\thisrow{day}+40, y=magnitude, col sep=comma] {data/star_1908.csv};
+\node[font=\footnotesize, text=ink, anchor=west] at (axis cs:-18,13.9) {1908, moved by 40 days};
+\draw[ink, line width=.3pt] (axis cs:30,13.65) -- (axis cs:41,12.75);
+\node[font=\footnotesize, text=black!65, anchor=north] at (axis cs:61,13.85) {2017};
+\end{axis}
+\end{tikzpicture}
+\caption{The star of 1908 (dark points) and the nova of 2017 (grey line, nightly medians).
+Triangles are the limits of plates of 1908 without an image within 10~arcsec, if they reach
+magnitude 12.6. In the lower panel the points of 1908 are moved by 40~days.}
+\label{fig:light}
+\end{figure}
+
+Counted from 13~May 2017, the first bright measurement by Gaia, and from 9~April 1908, the star
+of 1908 fades in half the time. It is first at magnitude 14.3 or fainter on day~60, the nova of
+2017 on day~120. On average it is 0.96~magnitudes fainter than the nova on the same day. The
+eruption of 2017 began even earlier, with visual magnitude 11.6 on 28~April~\cite{stanek}.
+
+But the start of the event of 1908 is not known. For every shift of its points by 30 to 50~days
+the light curves agree on average to 0.2~magnitudes, with a scatter of 0.4 to 0.7, and the nova
+itself went up and down by as much. Stasiulis counts the image of 21~February and finds similar
+durations~\cite{stasiulis}. Such a shift does not remove the difference. From 9~April to 8~June
+the star of 1908 faded by 2.4~magnitudes, the nova of 2017 on the shifted days by 0.6 to 1.5. On
+29~March and 2~April the star would have been at magnitude 12.0 to 12.6, and plates with limits
+of 12.64 and 12.82 do not show it. Such limits are uncertain (Section~\ref{sec:star}). Plates of
+23~June to 8~July also contradict a shift of 30~days.
+
+\section{Other explanations}\label{sec:others}
+
+A flaw on a plate would not appear on 20 plates from three telescopes and fade from one to the
+next. A minor planet would have moved on within hours, and this star stayed for two months. The
+neighbouring star is constant, between 13.12 and 13.13 in 116 measurements by Gaia. The variable
+star index lists no other variable star within 20~arcsec.
+
+An unrelated nova is improbable. About 400 novae are known in our Galaxy. Even if all of them lay in one
+thousandth of the sky, only 0.0016 of them would be expected within 1~arcsec of any of the 662 positions of the search.
+
+The star may have been the nova system in another kind of outburst. The parallax in Gaia DR4 is
+$0.233\pm0.069$~milliarcsec. At that distance, blue magnitude 11.94 means an absolute magnitude
+of $-1.2$. At the smaller distance for the parallax plus three errors it is still $+0.2$. A
+correction for dust would make the star brighter still. The outbursts of dwarf novae, which come
+from the gas disk of such systems, reach an absolute visual magnitude of $+4.5$ on
+average~\cite{patterson}. In nova systems they can be much brighter. Those of V1017~Sagittarii,
+with an orbit of 5.8~days, reached magnitude 10.4 and lasted about half a year~\cite{salazar}.
+With the distance and the dust given there, that is about $-1.3$. V1047~Centauri, a nova of
+2005, rose to about $-2$ in 2019 for more than 400~days, in an outburst that may have begun in
+the disk~\cite{aydi}. No orbital period of V1405 Cen is established. So brightness alone does
+not exclude a disk outburst.
+
+The size of the rise speaks against it, as Stasiulis~\cite{stasiulis} also argues for 1939. It
+was 3.3~magnitudes in V1017~Sgr, about 6 in V1047~Cen, and about 7 for the star of 1908. The
+dust speaks against it as well. The distance and the magnitudes that
+Schaefer~\cite{schaefer2025} lists for the nova of 2017 imply about 3~magnitudes of dust in
+visual light and 4 in blue light, which puts the star of 1908 at $-5$ or brighter.
+
+\section{How the archive files the images}\label{sec:archive}
+
+DASCH assigns each image to a star of a reference catalogue. The catalogue based on APASS has no entry for the
+nova. Its nearest entry is 6.2~arcsec away. The 20 images of 1908 are filed under five different neighbours,
+at 6.2~arcsec (11~images), 9.6~arcsec (6), 14.4, 23.4 and 27.9~arcsec (one each). A second catalogue,
+based on ATLAS, has an entry 0.04~arcsec from the nova. Its light curve has 3,439 rows and no detection in any year.
+A search under the entry of the nova itself therefore finds nothing.
+
+We do not know whether this is why the search reported in~\cite{schaefer2025} lists no eruption of 1908. Its author
+may also have seen these images and rejected them.
+
+\section{Is V1405 Centauri a recurrent nova?}\label{sec:discussion}
+
+Three brightenings are now reported at this position, in 1908, 1939 and 2017. The last was a
+nova eruption, as its spectrum shows. No spectrum of the first two is known. That they were
+eruptions of the same nova is an interpretation. It explains the position, the brightness and
+the duration. If it is right, the intervals are about 32 and 77~years, within the usual
+definition of a recurrent nova, an interval of less than a century. Two published results speak
+against it.
+
+First, the mass of the white dwarf. Schaefer~\cite{schaefer2025} lists 0.70~solar masses for
+V1405 Cen and writes that a recurrent nova needs more than 1.10. For this star the listed mass
+is probably an estimate from the light curve of 2017, since the general relation of that paper
+between mass and speed gives the same 0.70 for its decline time of 115~days. The average error
+of the masses there is about 0.15, so 0.70 is far below 1.10. But by the same paper this method
+does not apply if the companion is not a normal main sequence star, and that of V1405 Cen is not
+known.
+
+Second, the light curve. From 33 eruptions Schaefer~\cite{schaefer2010} concludes that all
+eruptions of a recurrent nova follow one light curve. If the star of 1908 faded twice as fast as
+the nova of 2017, it does not fit this rule. A shift in time does not change that
+(Section~\ref{sec:compare}). Slow recurrent novae exist. T~Pyxidis and IM~Normae take 62 and
+80~days to fade by three magnitudes~\cite{schaefer2025}. V1405 Cen took 115, and that paper
+calls the eruptions of recurrent novae always fast.
+
+An inspection of the glass plates, above all of a08612, and of the logbooks of 1908 and 1939
+would test the observations. A measured mass of the white dwarf would test the interpretation.
+
+\section{Limitations}\label{sec:limits}
+
+\begin{enumerate}
+  \setlength{\itemsep}{.2em}
+  \item The magnitudes in Table~\ref{tab:plates} are those of the archive. From late May on they
+    contain some light of the neighbour. The star itself was probably 0.2 to 0.4~magnitudes
+    fainter then.
+  \item We have not seen the glass plates or the logbooks. The dates are the archive's.
+  \item Section~\ref{sec:test} rests on two plates, one of them b38837 with the flag named in
+    Section~\ref{sec:position}. A third was dropped after its result was known.
+  \item Most images of 1939 are weak, and Stasiulis and we measured the same scans.
+  \item The rules of the search and of the tests were saved before the data concerned were
+    requested. The times are those of our own computer, without an outside time stamp.
+  \item In 30 of the 100 years from 1890 to 1989 no measured plate of this position reaches
+    magnitude 13.5, among them 1955 to 1969 and 1972 to 1977. The search also missed images that
+    are filed under stars farther away. Further eruptions could be hidden.
+  \item Our literature search covered arXiv, Crossref, Zenodo, GitHub, Astronomer's Telegrams, star
+    catalogues and the web. The first search did not include GitHub and missed the report by Hakushi. The circulars of the
+    Harvard Observatory and of the International Astronomical Union were not read page by page.
+  \item This work is one of 23 questions that we examined in public data, and the search covered
+    662 novae. The control counts above are not corrected for either number.
+\end{enumerate}
+
+\section{Data and verification}\label{sec:data}
+
+The directory \code{data/} contains the light curves, plate measurements and scans from DASCH,
+the Gaia data, the nightly medians of 2017, and the list of the 662 novae with all events. The
+program \code{verify.py} recomputes the numbers of Sections~\ref{sec:plates}
+to~\ref{sec:archive} from these files, with the tables and the points of Figure~\ref{fig:light}.
+It does not cover the search of the 662 novae and of the 142 other positions, the 12 unmeasured
+plates in Section~\ref{sec:test}, the flags based on ATLAS, the search for variable stars near
+the nova, and our measurements of b38440 and of the scans of 1939 and 1940. Four statements come
+from the second measurement mentioned in Sections~\ref{sec:before} and~\ref{sec:position}, which
+is not in the repository: the position with an error of 0.18~arcsec, the weak light in July
+1908, the shape of the image of 23~June 1908, and the correction for the neighbour in
+Section~\ref{sec:limits}. Numbers from other papers are used as printed.
+
+\section*{AI assistance and verification}
+\addcontentsline{toc}{section}{AI assistance and verification}
+
+Zachary J. Lewis is the sole author. The author credits \textbf{Claude Opus 5.6} and
+\textbf{Claude Fable 5.2} (Anthropic) as AI research assistants. AI tools carried out the
+archive searches, wrote the programs, and prepared the manuscript under the author's direction.
+Three further AI sessions checked the work. One searched the raw light curves of 14 unlabelled
+positions for new stars. It listed the star of 1908 with the same first and last dates and
+judged it to be real, although the star missed one condition of the rule that this session had
+set for itself. The second tried to refute the result and measured the plates again. The third
+compared the paper with the data and the sources, found the two earlier reports and the
+archive's images of 1939, and measured those scans. Their reports are not in the repository.
+This is a research preprint. It has not been reviewed by a human expert, and the curators of the
+Harvard plates have not been contacted.
+
+\section*{Acknowledgements}
+
+This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially
+supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release~7 received support from the
+Smithsonian American Women's History Initiative Pool. It has made use of data from the European Space Agency (ESA) mission
+Gaia, processed by the Gaia Data Processing and Analysis Consortium (DPAC), and of the International Variable Star Index
+(VSX), operated at AAVSO. We thank the observers worldwide whose measurements are in the AAVSO International Database.
+
+{\raggedright
+\begin{thebibliography}{17}
+\setlength{\itemsep}{.15em}
+
+\bibitem{schaefer2025}
+B.~E.~Schaefer,
+Comprehensive listing of 208 nova white dwarf masses as the primary determinant of spectral class and light-curve class,
+Astrophys.\ J.\ \textbf{993} (2025), 232.
+\doi{10.3847/1538-4357/ae0616}, \arxiv{2511.04787}.
+
+\bibitem{frostig}
+D.~Frostig, V.~R.~Karambelkar, K.~De, and others,
+AT~2026lck: a new Galactic recurrent nova,
+\arxiv{2612.13832} (2026).
+
+\bibitem{schaefer2010}
+B.~E.~Schaefer,
+Comprehensive photometric histories of all known Galactic recurrent novae,
+Astrophys.\ J.\ Suppl.\ Ser.\ \textbf{187} (2010), 275--373.
+\doi{10.1088/0067-0049/187/2/275}, \arxiv{0912.4426}.
+
+\bibitem{stanek}
+K.~Z.~Stanek, C.~S.~Kochanek, L.~Chomiuk, and others,
+ASAS-SN discovery of a likely Galactic nova ASASSN-17gk on the rise,
+Astron.\ Telegram, \atel{10387} (18~May 2017).
+
+\bibitem{saito}
+R.~K.~Saito and D.~Minniti,
+The likely progenitor of Nova ASASSN-17gk,
+Astron.\ Telegram, \atel{10404} (19~May 2017).
+
+\bibitem{dasch}
+Digital Access to a Sky Century @ Harvard,
+Data Release~7, Harvard College Observatory,
+\href{https://dasch.cfa.harvard.edu/}{dasch.cfa.harvard.edu} (read 24~December 2026).
+
+\bibitem{grindlay}
+J.~Grindlay, S.~Tang, E.~Los, and M.~Servillat,
+Opening the 100-year window for time domain astronomy,
+New Horizons in Time-Domain Astronomy, Proc.\ IAU Symp.\ 285 (2012), 29--34.
+\doi{10.1017/S1743921312000166}, \arxiv{1211.1051}.
+
+\bibitem{hakushi}
+K.~Hakushi,
+A 1908 transient near V1405 Centauri,
+Historical Findings, GitHub (15~December 2026).
+\href{https://github.com/kazumah1/historical-findings/tree/ded894f01743ebe4721c37f6aaf1869c073e37c7/astronomy/recurrent-nova}{github.com/kazumah1/historical-findings}.
+
+\bibitem{stasiulis}
+D.~Stasiulis,
+Three forgotten nova explosions on Harvard plates: RS Ophiuchi 1914, V407 Cygni 1946 and V1405 Centauri 1939 (candidates),
+Zenodo (24~December 2026).
+\doi{10.5281/zenodo.25602585}.
+
+\bibitem{wicoff}
+J.~Wicoff,
+An archival outburst in 1929 at the position of DE Circini,
+Zenodo (17~December 2026).
+\doi{10.5281/zenodo.25320973}.
+
+\bibitem{arifuddin}
+A.~Arifuddin,
+plate-novae, version 1.0.0,
+Zenodo (11~November 2026).
+\doi{10.5281/zenodo.24146118}.
+
+\bibitem{vsx}
+AAVSO, International Variable Star Index,
+\href{https://vsx.aavso.org/}{vsx.aavso.org} (version of 18~October 2026).
+
+\bibitem{gaia}
+ESA, Gaia Data Releases 3 and~4,
+\href{https://www.cosmos.esa.int/gaia}{cosmos.esa.int/gaia} (read 24~December 2026).
+
+\bibitem{aavso}
+American Association of Variable Star Observers (AAVSO), International Database,
+\href{https://www.aavso.org/}{aavso.org} (read 24~December 2026).
+
+\bibitem{patterson}
+J.~Patterson,
+Distances and absolute magnitudes of dwarf novae: murmurs of period bounce,
+\arxiv{0903.1006} (2009).
+
+\bibitem{salazar}
+I.~V.~Salazar, A.~LeBleu, B.~E.~Schaefer, A.~U.~Landolt, and S.~Dvorak,
+Accurate pre- and post-eruption orbital periods for the dwarf/classical nova V1017 Sgr,
+Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{469} (2017), 4116--4132.
+\doi{10.1093/mnras/stx1161}, \arxiv{1612.00405}.
+
+\bibitem{aydi}
+E.~Aydi, K.~V.~Sokolovsky, J.~S.~Bright, and others,
+The 2019 outburst of the 2005 classical nova V1047 Cen: a record breaking dwarf nova outburst or a new phenomenon?
+Astrophys.\ J.\ \textbf{939} (2022), 6.
+\doi{10.3847/1538-4357/ac913b}, \arxiv{2108.07868}.
+
+\end{thebibliography}
+}
+
+\end{document}

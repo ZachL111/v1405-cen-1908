@@ -1,0 +1,113 @@
+Section 2: the plates
+  [PASS] novae searched: 662
+  [PASS] novae with an event, by explanation: {'comparison position': 1, 'excluded by deeper plates': 4, 'fails the test': 1, 'known eruption': 16, 'neighbouring star': 6, 'passes the test': 1, 'undecided': 2}
+  [PASS] plates from March 1907 to December 1908: 126
+  [PASS] plates from 9 April to 8 June 1908: 59
+  [PASS] plates that show the star: 20
+  [PASS] nights: 12
+  [PASS] plates by telescope: {'1-inch Cooke': 4, '24-inch Bruce': 1, '8-inch Bache': 15}
+  [PASS] rows of Table 1 that agree with the data: 20
+  [PASS] marked plates, image not in the light curves of the search: ['am05402', 'b38837', 'b39043']
+  [PASS] first plate: ('1908-04-09', 'am05375', 11.94)
+  [PASS] last plate: ('1908-06-08', 'b39124', 14.33)
+  [PASS] plates with the star at least 0.5 magnitudes above the limit: 10
+  [PASS] plates without the star: 39
+  [PASS] of these too shallow and deep enough: (35, 4)
+  [PASS] largest margin of the deep ones, magnitudes: 0.46
+  [PASS] images just outside 10 arcsec on the deep ones: plate, magnitude, arcsec: [('am05482', 13.4, 11.1), ('b38855', 12.6, 10.1)]
+  [PASS] plates from March 1907 to 7 April 1908, and images on them in the light curves of the search: (35, 0)
+  [PASS] image on them filed under another star: date, plate, magnitude, arcsec to that star: [('1908-02-28', 'am05313', 11.9, 28)]
+  [PASS] plates of this time with a limit of 14.5 or fainter: [('1907-03-17', 14.8), ('1907-05-09', 15.2), ('1907-07-03', 15.1)]
+  [PASS] deepest plate of the 14 days before: ('1908-04-02', 'am05355', 12.82)
+  [PASS] plate of 23 June, not counted: (14.61, 4.6)
+  [PASS] plates of limit 14.5 or fainter in the 30 days after 23 June, and the neighbour on them: (7, 1)
+  [PASS] plates_1907_1908.csv agrees: True
+  [PASS] times in it that agree with the exposure records, of all such plates: (85, 85)
+  [PASS] plates in the light curves, 1889 to 1989: 3672
+  [PASS] years covered: ('1889', '1989')
+  [PASS] plates of other dates with an image within 10 arcsec: 19
+  [PASS] of these at the place and brightness of the neighbour: 14
+  [PASS] the other five: [('1897-06-01', 'b19286', 14.9), ('1940-01-23', 'rb09359', 12.7), ('1947-04-15', 'a25694', 13.6), ('1948-04-02', 'bi04201', 12.3), ('1948-04-09', 'b73487', 14.9)]
+  [PASS] empty plates of June 1897 that are deeper than that of 1 June: ['b19561', 'a02507']
+  [PASS] empty plates of 2 April 1948 that are deeper: 3
+  [PASS] catalogue stars within 40 arcsec, used in the search and others: (6, 26)
+  [PASS] images at the position filed under the others: 14
+  [PASS] of these in Table 1: 3
+  [PASS] of 1939: date, magnitude, arcsec to the star: [('1939-11-19', 12.1, 28), ('1939-12-16', 12.3, 26), ('1939-12-21', 12.1, 28)]
+  [PASS] all three within 7 arcsec of the position: True
+  [PASS] empty plates before and after: date, limit: [('1939-09-15', 13.9), ('1939-09-22', 13.9), ('1940-02-12', 13.9)]
+  [PASS] at the place and brightness of the neighbour: 4
+  [PASS] years of the last three: ['1931', '1942', '1971']
+  [PASS] of these with a deeper empty plate within ten days: 3
+  [PASS] years from 1890 to 1989 without a plate of limit 13.5: 30
+  [PASS] 1955 to 1969 and 1972 to 1977 among them: True
+  [PASS] other_images.csv agrees: True
+Section 3: the position
+  [PASS] plates of the two larger telescopes with the star at 13.0 or brighter: ['a08612', 'b38770', 'b38780', 'b38836', 'b38837', 'b38902', 'b38905']
+  [PASS] plate a08612, arcsec east, north, scatter: -0.09 0.17 0.19
+  [PASS] plate b38770, arcsec east, north, scatter: 1.00 -0.90 1.06
+  [PASS] plate b38780, arcsec east, north, scatter: -0.06 0.56 1.01
+  [PASS] plate b38836, arcsec east, north, scatter: 0.60 -0.10 0.34
+  [PASS] plate b38837, arcsec east, north, scatter: 0.49 -0.26 0.39
+  [PASS] plate b38902, arcsec east, north, scatter: 2.47 -1.77 1.08
+  [PASS] plate b38905, arcsec east, north, scatter: 0.69 -0.18 0.94
+  [PASS] reference stars on these plates: [15, 13, 13, 19, 19, 14, 16]
+  [PASS] five starting points lead to the same place on every plate: True
+  [PASS] star as wide as the reference stars on every plate: True
+  [PASS] weighted mean, arcsec east: 0.208
+  [PASS] weighted mean, arcsec north: -0.001
+  [PASS] error of each, arcsec: 0.146
+  [PASS] mean without b38836 and b38837, arcsec east, north, error: 0.040 0.083 0.178
+  [PASS] distance of the nearest other Gaia star, arcsec: 2.35
+  [PASS] other Gaia stars within 4 arcsec of the nova: 5
+  [PASS] the brightest of them is fainter than 19.0: True
+  [PASS] nearest star brighter than 18: distance: 5.84
+  [PASS] nearest star brighter than 18: G: 16.68
+  [PASS] place of the nova in 1908, arcsec east of the catalogue position: 0.66
+  [PASS] mean offset of the archive positions while brighter than 13.0, arcsec east: 0.57
+  [PASS] the same while fainter, arcsec east: 3.23
+Section 4: the test on unused plates
+  [PASS] unused plates in the window: 76
+  [PASS] Table 3, deep enough to count: plate, limit, expected, found, arcsec: [('am05402', 13.8, 12.83, 12.56, 1.8), ('b38837', 14.72, 12.31, 12.4, 2.1), ('b39231', 15.5, 14.6, 14.61, 4.6)]
+  [PASS] control plates: before 1908, drawn at random, sum: (72, 200, 272)
+  [PASS] control plates with such an image: 0
+  [PASS] plates from which these were drawn: 1386
+  [PASS] images in this range on them, from the light curves: ['rb09359', 'a25694']
+  [PASS] of these drawn: 0
+Section 5: the light of 1908 against the eruption of 2017
+  [PASS] last quiet Gaia measure of the nova: ('2017-03-22', 18.92)
+  [PASS] first bright Gaia measure of the nova: ('2017-05-13', 10.27)
+  [PASS] blue measures of 2017 and nights: (378, 60)
+  [PASS] first of them, days after 13 May: 5.44
+  [PASS] brightest in 1908 and 2017: (11.94, 11.78)
+  [PASS] first day at 14.3 or fainter in 1908 and 2017: (60, 120)
+  [PASS] 1908 fainter than 2017 on the same day, mean: 0.963
+  [PASS] moved by 30 to 50 days: largest mean difference: 0.20
+  [PASS] lowest and highest scatter: 0.44 0.70
+  [PASS] fading of 1908 from 9 April to 8 June: 2.39
+  [PASS] fading of 2017 on the moved days, lowest and highest: 0.62 1.54
+  [PASS] limits of 29 March and 2 April 1908: 12.639 12.820
+  [PASS] light of 2017 on these days when moved: 11.95 12.59
+  [PASS] later plates that contradict a shift of 30 days: number, first, last: (5, '1908-06-23', '1908-07-08')
+  [PASS] quiet star, Gaia BP: 19.093
+  [PASS] quiet star fainter than the star of 1908 by about 7 magnitudes: 7.15
+  [PASS] star_1908.csv agrees: [('am05375', 0.0, 11.94), ('a08612', 1.07, 12.08), ('am05388', 2.09, 12.62), ('am05402', 15.08, 12.56), ('b38770', 17.97, 12.78), ('b38780', 18.06, 12.99), ('b38836', 27.93, 12.31), ('b38837', 27.96, 12.4), ('am05442', 29.07, 12.36), ('b38902', 30.89, 12.78), ('b38905', 30.96, 12.87), ('b38922', 33.95, 13.22), ('b38960', 42.0, 13.6), ('b39042', 50.81, 13.64), ('b39043', 50.85, 13.7), ('b39044', 50.88, 13.8), ('b39045', 50.93, 14.01), ('b39046', 50.97, 13.66), ('b39047', 51.0, 13.86), ('b39124', 60.03, 14.33)]
+  [PASS] limits_1908.csv agrees: True
+Section 6: other explanations
+  [PASS] neighbour, arcsec east: 10.26
+  [PASS] neighbour, arcsec north: -4.90
+  [PASS] Gaia measures of the neighbour: 116
+  [PASS] their range: (13.12, 13.13)
+  [PASS] expected number of unrelated novae: 0.00156
+  [PASS] parallax and error, milliarcsec: 0.233 0.069
+  [PASS] absolute magnitude at the parallax: -1.23
+  [PASS] absolute magnitude at the parallax plus three errors: 0.16
+  [PASS] disk outbursts of V1017 Sgr, absolute magnitude: -1.27
+  [PASS] dust toward V1405 Cen, visual and blue magnitudes: 3.10 4.09
+  [PASS] star of 1908 with this dust, absolute magnitude at the parallax: -5.31
+Section 7: how the archive files the images
+  [PASS] images filed under stars at these distances, arcsec: [(6.2, 11), (9.6, 6), (14.4, 1), (23.4, 1), (27.9, 1)]
+  [PASS] entry of the nova itself: distance, arcsec: 0.040
+  [PASS] rows and detections in its light curve: (3439, 0)
+
+ALL 105 CHECKS PASSED

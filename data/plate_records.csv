@@ -1,0 +1,127 @@
+plate,plate_class,telescope,site,exposure_middle_utc,exposure_minutes
+a07239,,24 inch Bruce Doublet,Arequipa,1905-03-30T06:04:19.2Z,49
+a07244,,24 inch Bruce Doublet,Arequipa,1905-03-31T06:48:57.6Z,180
+a07253,,24 inch Bruce Doublet,Arequipa,1905-04-11T03:14:24Z,180
+a07269,,24 inch Bruce Doublet,Arequipa,1905-04-26T03:56:09.6Z,135
+a07277,,24 inch Bruce Doublet,Arequipa,1905-04-28T01:36:28.8Z,180
+a07281,,24 inch Bruce Doublet,Arequipa,1905-04-29T01:39:21.6Z,180
+a07283,,24 inch Bruce Doublet,Arequipa,1905-04-30T02:00:57.6Z,180
+a07774,,24 inch Bruce Doublet,Arequipa,1906-07-01T01:58:04.8Z,11
+a07889,,24 inch Bruce Doublet,Arequipa,1906-07-25T00:36:00Z,30
+a08225,,24 inch Bruce Doublet,Arequipa,1907-03-17T07:48:00Z,12
+a08252,,24 inch Bruce Doublet,Arequipa,1907-04-22T06:10:04.8Z,11
+a08364,,24 inch Bruce Doublet,Arequipa,1905-11-10T02:12:28.8Z,120
+a08612,,24 inch Bruce Doublet,Arequipa,1908-04-10T06:04:19.2Z,11
+a08921,,24 inch Bruce Doublet,Arequipa,1908-07-07T01:42:14.4Z,60
+am02626,L,1 inch,Arequipa,1904-05-07T06:11:33.6Z,60
+am02748,L,1 inch,Arequipa,1904-06-16T03:25:18.7Z,480
+am03646,L,1 inch,Arequipa,1905-06-22T03:03:40.6Z,60
+am04901,M,1 inch,Arequipa,1907-06-05T00:49:59.1Z,72
+am04926,L,1 inch,Arequipa,1907-06-19T00:47:47.6Z,120
+am05375,L,1 inch,Arequipa,1908-04-09T04:25:38.1Z,61
+am05388,L,1 inch,Arequipa,1908-04-11T06:30:54.4Z,64
+am05401,L,1 inch,Arequipa,1908-04-24T04:33:28.5Z,77
+am05402,L,1 inch,Arequipa,1908-04-24T06:20:40.9Z,132
+am05405,L,1 inch,Arequipa,1908-04-25T00:13:44.7Z,60
+am05413,L,1 inch,Arequipa,1908-04-26T06:38:14.9Z,61
+am05415,L,1 inch,Arequipa,1908-04-27T03:16:51.5Z,65
+am05416,L,1 inch,Arequipa,1908-04-27T04:52:05.8Z,120
+am05419,W,1 inch,Arequipa,1908-04-30T03:00:34.5Z,20
+am05420,W,1 inch,Arequipa,1908-04-30T03:30:29.6Z,20
+am05421,W,1 inch,Arequipa,1908-04-30T04:19:51.5Z,75
+am05422,W,1 inch,Arequipa,1908-05-01T01:04:27Z,97
+am05433,M,1 inch,Arequipa,1908-05-07T03:02:58.2Z,30
+am05434,M,1 inch,Arequipa,1908-05-07T03:50:50.3Z,60
+am05438,M,1 inch,Arequipa,1908-05-08T02:52:03.4Z,60
+am05439,M,1 inch,Arequipa,1908-05-08T03:40:55.4Z,20
+am05440,M,1 inch,Arequipa,1908-05-08T04:20:48.9Z,20
+am05442,L,1 inch,Arequipa,1908-05-08T06:06:01.6Z,61
+am05456,M,1 inch,Arequipa,1908-05-10T03:18:36Z,69
+am05457,L,1 inch,Arequipa,1908-05-10T04:42:52.1Z,62
+am05461,M,1 inch,Arequipa,1908-05-11T02:22:48.6Z,61
+am05462,L,1 inch,Arequipa,1908-05-11T03:29:37.6Z,67
+am05468,M,1 inch,Arequipa,1908-05-13T02:46:21.6Z,60
+am05470,M,1 inch,Arequipa,1908-05-15T00:03:55.2Z,62
+am05471,M,1 inch,Arequipa,1908-05-15T01:51:07.6Z,31
+am05482,L,1 inch,Arequipa,1908-05-21T03:32:41.5Z,120
+am05489,L,1 inch,Arequipa,1908-05-21T18:35:43.2Z,1383
+am05500,M,1 inch,Arequipa,1908-05-28T23:54:44.9Z,20
+am05501,M,1 inch,Arequipa,1908-05-29T00:34:38.4Z,20
+am05510,M,1 inch,Arequipa,1908-05-31T00:44:43.6Z,20
+am05511,M,1 inch,Arequipa,1908-05-31T01:35:05.3Z,21
+am05512,M,1 inch,Arequipa,1908-06-01T01:25:10.4Z,31
+am05513,M,1 inch,Arequipa,1908-06-01T01:52:35.9Z,22
+am05514,M,1 inch,Arequipa,1908-06-01T05:34:59.3Z,22
+am05515,M,1 inch,Arequipa,1908-06-01T05:57:55.6Z,22
+am05518,M,1 inch,Arequipa,1908-06-05T04:44:51.3Z,21
+am05519,M,1 inch,Arequipa,1908-06-05T05:07:47.6Z,21
+am05524,M,1 inch,Arequipa,1908-06-06T01:51:23.3Z,21
+am05525,L,1 inch,Arequipa,1908-06-06T02:35:16.1Z,63
+am05526,M,1 inch,Arequipa,1908-06-06T03:17:39.1Z,20
+am05532,M,1 inch,Arequipa,1908-06-07T00:20:11.7Z,20
+am05533,M,1 inch,Arequipa,1908-06-07T00:54:06.1Z,20
+am05541,L,1 inch,Arequipa,1908-06-08T02:09:27.2Z,61
+am05545,L,1 inch,Arequipa,1908-06-08T06:08:18Z,20
+am05546,L,1 inch,Arequipa,1908-06-08T06:31:44.1Z,19
+am05550,L,1 inch,Arequipa,1908-06-10T02:28:01Z,60
+am05551,L,1 inch,Arequipa,1908-06-10T03:29:21Z,61
+am05585,L,1 inch,Arequipa,1908-06-22T02:06:45.8Z,120
+am05597,L,1 inch,Arequipa,1908-06-25T01:36:01.2Z,120
+am05606,M,1 inch,Arequipa,1908-06-27T00:26:49.5Z,45
+am05623,L,1 inch,Arequipa,1908-07-04T01:36:32.1Z,62
+am05625,M,1 inch,Arequipa,1908-07-05T01:37:05.4Z,21
+am05626,M,1 inch,Arequipa,1908-07-05T02:20:58.2Z,21
+am05629,L,1 inch,Arequipa,1908-07-07T00:26:24Z,5
+am05630,M,1 inch,Arequipa,1908-07-07T00:40:51.6Z,20
+am05631,M,1 inch,Arequipa,1908-07-07T01:15:45.8Z,20
+am05644,L,1 inch,Arequipa,1908-07-09T00:53:56.3Z,62
+b33095,L,8 inch Bache Doublet,Arequipa,1904-02-24T06:41:17.1Z,12
+b33607,L,8 inch Bache Doublet,Arequipa,1904-05-05T01:38:11.7Z,10
+b33614,L,8 inch Bache Doublet,Arequipa,1904-05-05T04:56:39.1Z,10
+b33760,L,8 inch Bache Doublet,Arequipa,1904-05-17T02:18:46.4Z,240
+b33885,L,8 inch Bache Doublet,Arequipa,1904-06-01T04:29:16.6Z,12
+b34077,L,8 inch Bache Doublet,Arequipa,1904-06-15T03:05:18.6Z,20
+b34163,L,8 inch Bache Doublet,Arequipa,1904-06-22T02:07:52.1Z,10
+b34242,L,8 inch Bache Doublet,Arequipa,1904-07-02T04:08:36.7Z,11
+b35645,L,8 inch Bache Doublet,Arequipa,1905-03-29T09:10:47.4Z,10
+b35789,L,8 inch Bache Doublet,Arequipa,1905-04-09T06:25:52.5Z,10
+b37358,T ,8 inch Bache Doublet,Arequipa,1907-05-09T04:48:46.9Z,10
+b37659,L,8 inch Bache Doublet,Arequipa,1907-06-22T02:41:09.4Z,11
+b37729,L,8 inch Bache Doublet,Arequipa,1907-07-03T23:55:47.8Z,10
+b38770,M,8 inch Bache Doublet,Arequipa,1908-04-27T03:38:17.9Z,10
+b38780,M,8 inch Bache Doublet,Arequipa,1908-04-27T05:52:25.9Z,11
+b38836,M,8 inch Bache Doublet,Arequipa,1908-05-07T02:40:31.9Z,15
+b38837,M,8 inch Bache Doublet,Arequipa,1908-05-07T03:30:23.7Z,15
+b38854,L,8 inch Bache Doublet,Arequipa,1908-05-08T02:47:04.3Z,10
+b38902,M,8 inch Bache Doublet,Arequipa,1908-05-10T01:46:21.1Z,10
+b38905,M,8 inch Bache Doublet,Arequipa,1908-05-10T03:22:05.4Z,10
+b38922,L,8 inch Bache Doublet,Arequipa,1908-05-13T03:12:17.4Z,10
+b38960,L,8 inch Bache Doublet,Arequipa,1908-05-21T04:23:33.2Z,10
+b38961,L,8 inch Bache Doublet,Arequipa,1908-05-21T04:37:01Z,11
+b39038,M,8 inch Bache Doublet,Arequipa,1908-05-29T06:38:08.6Z,11
+b39039,M,8 inch Bache Doublet,Arequipa,1908-05-29T07:05:34.1Z,10
+b39042,M,8 inch Bache Doublet,Arequipa,1908-05-29T23:48:49.3Z,16
+b39043,M,8 inch Bache Doublet,Arequipa,1908-05-30T00:45:40Z,24
+b39044,M,8 inch Bache Doublet,Arequipa,1908-05-30T01:26:03.3Z,17
+b39045,M,8 inch Bache Doublet,Arequipa,1908-05-30T02:35:22Z,32
+b39046,M,8 inch Bache Doublet,Arequipa,1908-05-30T03:34:12.3Z,10
+b39047,M,8 inch Bache Doublet,Arequipa,1908-05-30T04:30:33Z,15
+b39048,M,8 inch Bache Doublet,Arequipa,1908-05-30T05:29:23.4Z,5
+b39075,M,8 inch Bache Doublet,Arequipa,1908-06-05T07:46:21.5Z,11
+b39076,M,8 inch Bache Doublet,Arequipa,1908-06-05T07:59:49.3Z,10
+b39124,M,8 inch Bache Doublet,Arequipa,1908-06-08T05:03:28.6Z,10
+b39125,M,8 inch Bache Doublet,Arequipa,1908-06-08T05:15:26.6Z,10
+b39230,M,8 inch Bache Doublet,Arequipa,1908-06-23T02:10:48.6Z,10
+b39231,M,8 inch Bache Doublet,Arequipa,1908-06-23T02:27:45.8Z,10
+b39234,M,8 inch Bache Doublet,Arequipa,1908-06-23T04:45:23.2Z,10
+b39238,M,8 inch Bache Doublet,Arequipa,1908-06-25T03:27:12.9Z,15
+b39239,M,8 inch Bache Doublet,Arequipa,1908-06-25T06:26:43.5Z,15
+b39274,M,8 inch Bache Doublet,Arequipa,1908-06-30T00:15:31.6Z,10
+b39275,M,8 inch Bache Doublet,Arequipa,1908-06-30T01:00:54.2Z,11
+b39278,M,8 inch Bache Doublet,Arequipa,1908-06-30T03:42:57.6Z,10
+b39279,M,8 inch Bache Doublet,Arequipa,1908-06-30T04:04:53.9Z,10
+b39292,M,8 inch Bache Doublet,Arequipa,1908-07-02T23:56:45Z,12
+b39293,M,8 inch Bache Doublet,Arequipa,1908-07-03T00:10:12.8Z,11
+b39295,M,8 inch Bache Doublet,Arequipa,1908-07-03T02:59:15.1Z,18
+b39315,M,8 inch Bache Doublet,Arequipa,1908-07-08T01:18:48.8Z,20
+b39319,M,8 inch Bache Doublet,Arequipa,1908-07-09T00:53:56.3Z,10
